@@ -1,0 +1,128 @@
+<div class="quiz-generator-card">
+    <div style="background: linear-gradient(to right, #4a00e0, #8e2de2); color: white; padding: 40px; border-radius: 15px; margin-bottom: 40px; text-align: center;">
+        <h1 style="font-size: 2.5em; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 15px;">
+            <i class="fas fa-envelope"></i> Contact Us
+        </h1>
+        <p style="font-size: 1.2em; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+            Get in touch with us for inquiries, support, or feedback
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+            <h2 style="color: #4a00e0; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-paper-plane"></i> Send us a Message
+            </h2>
+
+            <form id="contactForm">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 1.1em;">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" id="contactName" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s;" placeholder="Enter your full name" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 1.1em;">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="contactEmail" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s;" placeholder="Enter your email" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 1.1em;">
+                        <i class="fas fa-tag"></i> Subject
+                    </label>
+                    <input type="text" id="contactSubject" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s;" placeholder="What is this regarding?" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 1.1em;">
+                        <i class="fas fa-comment"></i> Message
+                    </label>
+                    <textarea id="contactMessage" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s; min-height: 150px; resize: vertical;" placeholder="Type your message here..." required></textarea>
+                </div>
+
+                <button type="button" onclick="window.submitContactForm()" class="generate-btn" style="width: 100%; padding: 15px;">
+    <i class="fas fa-paper-plane"></i> Send Message
+</button>
+            </form>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px;">
+            <h2 style="margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-address-book"></i> Contact Information
+            </h2>
+
+            <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px;">
+                <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; flex-shrink: 0;">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 5px 0; font-size: 1.3em;">Our Location</h3>
+                    <p style="margin: 0; opacity: 0.9; line-height: 1.5;">
+                        R.N.T. Collage Kapasan<br> Knowledge City, RJ 312202<br> Rajashthan, India
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px;">
+                <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; flex-shrink: 0;">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 5px 0; font-size: 1.3em;">Phone Number</h3>
+                    <p style="margin: 0; opacity: 0.9; line-height: 1.5;">
+                        +91 8233732601<br> Monday - Friday: 9:00 AM - 6:00 PM
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 30px;">
+                <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; flex-shrink: 0;">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 5px 0; font-size: 1.3em;">Email Address</h3>
+                    <p style="margin: 0; opacity: 0.9; line-height: 1.5;">
+                        gautamchasta675@gmail.com<br> 
+                        
+                        
+                        info@flashlearning.com<br>
+
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <a href="#" style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 1.3em; transition: all 0.3s; text-decoration: none;">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 1.3em; transition: all 0.3s; text-decoration: none;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 1.3em; transition: all 0.3s; text-decoration: none;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 1.3em; transition: all 0.3s; text-decoration: none;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
+        <button onclick="showSection('dashboard')" class="clear-btn" style="padding: 15px 30px;">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+        <button onclick="showSection('about')" class="generate-btn" style="padding: 15px 30px;">
+            <i class="fas fa-info-circle"></i> About Us
+        </button>
+        <button onclick="showSection('services')" class="generate-btn" style="background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%); padding: 15px 30px;">
+            <i class="fas fa-cogs"></i> Our Services
+        </button>
+        <button onclick="showSection('quiz')" class="generate-btn" style="background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); padding: 15px 30px;">
+            <i class="fas fa-brain"></i> Generate Quiz
+        </button>
+    </div>
+</div>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Learning - Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .home-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 4em;
+            background: linear-gradient(to right, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        
+        .tagline {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 1.1em;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a00e0;
+            box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(43, 108, 176, 0.3);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .feature-item i {
+            color: #4a00e0;
+            margin-right: 12px;
+            font-size: 1.2em;
+            min-width: 24px;
+        }
+        
+        .footer-text {
+            margin-top: 25px;
+            color: #888;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: left;
+            border-left: 4px solid #c62828;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 480px) {
+            .home-container { padding: 25px; }
+            h1 { font-size: 1.8em; }
+            .logo { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="logo">⚡</div>
+        <h1>Flash Learning</h1>
+        <p class="tagline">Enter your details to start testing your knowledge with AI-powered quizzes</p>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <form id="signinForm">
+            <div class="form-group">
+                <label for="first_name">
+                    <i class="fas fa-user"></i> First Name
+                </label>
+                <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required autocomplete="given-name">
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">
+                    <i class="fas fa-user-tag"></i> Last Name
+                </label>
+                <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" required autocomplete="family-name">
+            </div>
+
+            <div class="form-group">
+                <label for="class_name">
+                    <i class="fas fa-graduation-cap"></i> Class / Group
+                </label>
+                <input type="text" id="class_name" name="class_name" placeholder="e.g., 10th, B.Tech, Office, Science" required autocomplete="organization">
+            </div>
+
+            <div class="form-group">
+                <label for="age">
+                    <i class="fas fa-birthday-cake"></i> Age
+                </label>
+                <input type="number" id="age" name="age" placeholder="Enter your age (only numbers)" min="1" max="120" required autocomplete="off">
+                <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                    Must be a number between 1 and 120
+                </small>
+            </div>
+
+            <button type="submit" id="signinBtn" class="btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Enter Learning Platform
+            </button>
+
+            <div style="margin-top: 20px; color: #666; font-size: 0.9em;">
+                <i class="fas fa-info-circle"></i> You can edit your profile later from Dashboard
+            </div>
+        </form>
+
+        <div class="features">
+            <h3 style="color: #4a00e0; margin-bottom: 15px; font-size: 1.1em;">
+                <i class="fas fa-star"></i> Why Sign In?
+            </h3>
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Track your progress and scores over time</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-trophy"></i>
+                <span>Compete on the leaderboard with other users</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Get personalized statistics and insights</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-brain"></i>
+                <span>AI-powered questions on any topic you choose</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-language"></i>
+                <span>Generate quizzes in both English and Hindi</span>
+            </div>
+        </div>
+
+        <p class="footer-text">
+            <i class="fas fa-shield-alt"></i> Your information is stored securely. No password required for simplicity.
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('signinForm');
+            const errorDiv = document.getElementById('errorMessage');
+            const submitBtn = document.getElementById('signinBtn');
+            const originalBtnText = submitBtn.innerHTML;
+
+            // Focus on first input
+            document.getElementById('first_name').focus();
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Get form data
+                const formData = new FormData(this);
+                const data = {
+                    first_name: formData.get('first_name').trim(),
+                    last_name: formData.get('last_name').trim(),
+                    class_name: formData.get('class_name').trim(),
+                    age: formData.get('age').trim()
+                };
+
+                // Validation
+                if (!data.first_name || !data.last_name || !data.class_name || !data.age) {
+                    showError('Please fill in all fields');
+                    return;
+                }
+
+                // Age validation
+                const ageNum = parseInt(data.age);
+                if (isNaN(ageNum) || ageNum < 1 || ageNum > 120) {
+                    showError('Please enter a valid age between 1 and 120');
+                    return;
+                }
+
+                // Show loading state
+                submitBtn.innerHTML = '<div class="loading"></div> Signing in...';
+                submitBtn.disabled = true;
+                errorDiv.style.display = 'none';
+
+                try {
+                    // Send sign-in request
+                    const response = await fetch('/signin', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        console.log('✅ Sign-in successful:', result);
+                        
+                        // Redirect to dashboard
+                        if (result.redirect_url) {
+                            window.location.href = result.redirect_url;
+                        } else {
+                            window.location.href = '/dashboard';
+                        }
+                    } else {
+                        // Show error
+                        showError(result.error || 'Sign-in failed. Please try again.');
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                    }
+                } catch (error) {
+                    console.error('❌ Sign-in error:', error);
+                    showError('Network error. Please check your connection and try again.');
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            });
+
+            function showError(message) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+
+                // Auto-hide error after 5 seconds
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            }
+
+            // Enter key navigation
+            form.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                    e.preventDefault();
+                    const inputs = Array.from(form.querySelectorAll('input'));
+                    const currentIndex = inputs.indexOf(e.target);
+
+                    if (currentIndex < inputs.length - 1) {
+                        inputs[currentIndex + 1].focus();
+                    } else {
+                        form.dispatchEvent(new Event('submit'));
+                    }
+                }
+            });
+
+            // Age field validation
+            const ageInput = document.getElementById('age');
+            if (ageInput) {
+                ageInput.addEventListener('input', function() {
+                    let value = this.value;
+                    // Remove non-numeric characters
+                    value = value.replace(/[^0-9]/g, '');
+
+                    // Limit to 3 digits
+                    if (value.length > 3) {
+                        value = value.slice(0, 3);
+                    }
+
+                    this.value = value;
+
+                    // Validate range
+                    if (value) {
+                        const ageNum = parseInt(value);
+                        if (ageNum > 120) {
+                            this.value = '120';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body> 
+</html>
